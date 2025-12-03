@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brain Stroke Detection</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+        <nav class="navbar">
+        <div class="logo">
+            <a href="https://imgs.search.brave.com/Bf4DasOjs1f_S_HFN16crLbw_A1db2ThZVP5miIbgTY/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9jZG41/LnZlY3RvcnN0b2Nr/LmNvbS9pLzEwMDB4/MTAwMC8xMy85OS9i/cmFpbi1zdHJva2Ut/aWNvbi1kZXNpZ24t/bG9nby12ZWN0b3It/MTk4MTEzOTkuanBn" target="_blank" rel="noopener noreferrer">
+                <img src="https://imgs.search.brave.com/Bf4DasOjs1f_S_HFN16crLbw_A1db2ThZVP5miIbgTY/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9jZG41/LnZlY3RvcnN0b2Nr/LmNvbS9pLzEwMDB4/MTAwMC8xMy85OS9i/cmFpbi1zdHJva2Ut/aWNvbi1kZXNpZ24t/bG9nby12ZWN0b3It/MTk4MTEzOTkuanBn" alt="Brain Stroke Logo" class="logo-img">
+            </a>
+            <span class="logo-text">brainStrokePrediction</span>
+        </div>
+        <ul>
+            <li><a onclick="openPage('home')">Home</a></li>
+
+
+
+            <li><a onclick="openPage('datainput')">Data Input</a></li>
+            <li><a onclick="openPage('prediction')">Prediction</a></li>
+    
+    </section>
+            <li><a onclick="openPage('dashboard')">Dashboard</a></li>
+            <li><a onclick="openPage('resources')">Resources</a></li>
+            <li><a onclick="openPage('about')">About</a></li>
+        </ul>
+    </nav>
+
+    
+    <section id="home" class="page active fade">
+        <h1 class="title">Brain Stroke Detection using Lifestyle Data</h1>
+        <p class="subtitle">Analyze lifestyle habits to detect the risk of brain stroke early.</p>
+    <button class="btn" style="margin-top:32px;" onclick="openPage('datainput')">Get Started</button>
+    </section>
+
+    <section id="datainput" class="page fade">
+      <main class="container datainput-layout">
+        <header class="hero">
+          <div class="hero-left">
+            <h1>Brain Stroke Prediction</h1>
+            <p class="lead">Predict stroke risk using lifestyle & clinical data. Fast — Confidential — Clinically styled UI.</p>
+          </div>
+        </header>
+
+        <form id="predictForm" class="form-card" method="POST" action="/" novalidate>
+          <h2>Enter patient information</h2>
+
+          <div class="grid">
+            <label class="field">
+              <span>Gender</span>
+              <select name="gender" required>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+                <option value="other">Other</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Age (years)</span>
+              <input name="age" type="number" min="0" max="120" step="1" placeholder="e.g., 45" required>
+            </label>
+
+            <label class="field">
+              <span>Hypertension</span>
+              <select name="hypertension" required>
+                <option value="0">No</option>
+                <option value="1">Yes</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Ever married</span>
+              <select name="ever_married" required>
+                <option value="yes">Yes</option>
+                <option value="no">No</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Work type</span>
+              <select name="work_type" required>
+                <option>Government job</option>
+                <option>Private</option>
+                <option>Children</option>
+                <option>Never Worked</option>
+                <option>Self-employed</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Residence type</span>
+              <select name="residence_type" required>
+                <option value="Urban">Urban</option>
+                <option value="Rural">Rural</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>BMI</span>
+              <input name="bmi" type="number" min="10" max="80" step="0.1" placeholder="e.g., 26.3" required>
+            </label>
+
+            <label class="field">
+              <span>Smoking status</span>
+              <select name="smoking_status" required>
+                <option value="never smoked">Never smoked</option>
+                <option value="formerly smoked">Formerly smoked</option>
+                <option value="smokes">Smokes</option>
+                <option value="unknown">Unknown</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Avg glucose level (mg/dL)</span>
+              <input name="avg_glucose_level" type="number" min="40" max="400" step="0.1" placeholder="e.g., 95.5" required>
+            </label>
+
+            <label class="field">
+              <span>Heart disease</span>
+              <select name="heart_disease" required>
+                <option value="0">No</option>
+                <option value="1">Yes</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="actions">
+            <button id="submitBtn" class="btn primary" type="submit">Predict Risk</button>
+            <button id="resetBtn" class="btn ghost" type="reset">Reset</button>
+          </div>
+
+          <p class="disclaimer">
+            <strong>Note:</strong> This tool is designed to help patients understand their possible stroke risk based on lifestyle and health information.
+          </p>
+        </form>
+
+        <footer class="footer">
+          <small>Built with care • Your Project — Brain Stroke Prediction</small>
+        </footer>
+      </main>
+    </section>
+
+    
+    <section id="prediction" class="page fade">
+      <main class="container">
+        <header class="hero small-hero">
+          <div class="hero-left">
+            <h1>Prediction Result</h1>
+            <p class="lead">Model output for the submitted profile</p>
+          </div>
+          <div class="hero-right"></div>
+        </header>
+
+        <section class="result-card">
+          <h2>Risk Assessment</h2>
+
+          <div id="resultBadge" class="result-badge">
+            <h3 id="resultTitle">Not Likely</h3>
+            <p id="resultDescription">This profile is predicted <strong>not likely</strong> to have a stroke. Maintain healthy lifestyle and regular checkups.</p>
+          </div>
+
+          <div class="result-actions">
+            <a class="btn primary" href="#" onclick="openPage('datainput'); return false;">Predict another</a>
+            <a class="btn ghost" href="#" onclick="openPage('home'); return false;">Back</a>
+          </div>
+
+          <p class="disclaimer small">
+            Reminder: according to stroke prediction consult a healthcare professional.
+          </p>
+        </section>
+
+        <footer class="footer">
+          <small>Model built with lifestyle features • Your Project</small>
+        </footer>
+      </main>
+    </section>
+
+    <section id="dashboard" class="page fade">
+        <main class="container">
+            <header class="hero">
+                <div class="hero-left">
+                    <h1>Dashboard Insights</h1>
+                    <p class="lead">Statistics for predictions with <strong>Age > 30</strong> - Key insights about stroke risk factors</p>
+                </div>
+            </header>
+
+            <div class="dashboard-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <h3>Total Cases</h3>
+                    <div class="stat-value" id="totalCases">Loading...</div>
+                    <p class="stat-desc">Training Dataset</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">⚠️</div>
+                    <h3>Stroke Cases</h3>
+                    <div class="stat-value" id="strokeCases">Loading...</div>
+                    <p class="stat-desc" id="strokeRateDesc">Loading...</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <h3>No Stroke</h3>
+                    <div class="stat-value" id="noStrokeCases">Loading...</div>
+                    <p class="stat-desc">Negative Cases</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <h3>Age Range</h3>
+                    <div class="stat-value" id="ageRange">Loading...</div>
+                    <p class="stat-desc" id="avgAgeDisplay">Loading...</p>
+                </div>
+            </div>
+
+            <div class="insights-section">
+                <h2>Key Risk Factors</h2>
+                <div class="insights-grid">
+                    <div class="insight-card">
+                        <h4>🔴 High Risk Factors</h4>
+                        <ul>
+                            <li>Age above 65 years</li>
+                            <li>Hypertension (High Blood Pressure)</li>
+                            <li>Heart Disease</li>
+                            <li>High Glucose Levels (>200 mg/dL)</li>
+                            <li>Obesity (BMI > 30)</li>
+                            <li>Smoking Status</li>
+                        </ul>
+                    </div>
+
+                    <div class="insight-card">
+                        <h4>📈 Statistical Insights</h4>
+                        <ul>
+                            <li>Average Age: <span id="avgAge">Loading...</span> years</li>
+                            <li>Average BMI: <span id="avgBmi">Loading...</span></li>
+                            <li>Average Glucose: <span id="avgGlucose">Loading...</span> mg/dL</li>
+                            <li>Hypertension Rate: <span id="hypertensionRate">Loading...</span>%</li>
+                            <li>Heart Disease Rate: <span id="heartDiseaseRate">Loading...</span>%</li>
+                        </ul>
+                    </div>
+
+                    <div class="insight-card">
+                        <h4>💡 Prevention Tips</h4>
+                        <ul>
+                            <li>Maintain healthy blood pressure</li>
+                            <li>Control blood sugar levels</li>
+                            <li>Regular physical exercise</li>
+                            <li>Healthy diet and weight management</li>
+                            <li>Avoid smoking</li>
+                            <li>Regular health checkups</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="model-info">
+                <h2>Model Information</h2>
+                <div class="info-card">
+                    <p><strong>Algorithm:</strong> LightGBM Classifier</p>
+                    <p><strong>Preprocessing:</strong> Ordinal Encoding + One-Hot Encoding</p>
+                    <p><strong>Features:</strong> 10 input features (age, gender, hypertension, heart disease, etc.)</p>
+                    <p><strong>Output:</strong> Binary classification (Stroke / No Stroke)</p>
+                    <p><strong>Data Source:</strong> Complete training dataset (train.csv)</p>
+                </div>
+            </div>
+        </main>
+    </section>
+
+    <section id="resources" class="page fade">
+        <main class="container">
+            <header class="hero">
+                <div class="hero-left">
+                    <h1>Health Resources & Information</h1>
+                    <p class="lead">Educational resources based on stroke risk factors from our prediction model</p>
+                </div>
+            </header>
+
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <div class="resource-icon">🩺</div>
+                    <h3>Hypertension Management</h3>
+                    <p>High blood pressure is a major stroke risk factor. Learn about:</p>
+                    <ul>
+                        <li>Normal blood pressure ranges (120/80 mmHg)</li>
+                        <li>Lifestyle changes to lower blood pressure</li>
+                        <li>Medication and monitoring guidelines</li>
+                        <li>Regular checkup recommendations</li>
+                    </ul>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-icon">❤️</div>
+                    <h3>Heart Disease Prevention</h3>
+                    <p>Heart disease significantly increases stroke risk. Key information:</p>
+                    <ul>
+                        <li>Common heart conditions and symptoms</li>
+                        <li>Cardiovascular exercise recommendations</li>
+                        <li>Heart-healthy diet guidelines</li>
+                        <li>When to consult a cardiologist</li>
+                    </ul>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-icon">🍎</div>
+                    <h3>Blood Glucose Control</h3>
+                    <p>High glucose levels (>200 mg/dL) increase stroke risk. Important topics:</p>
+                    <ul>
+                        <li>Normal glucose levels (70-100 mg/dL fasting)</li>
+                        <li>Diabetes prevention and management</li>
+                        <li>Low-glycemic diet recommendations</li>
+                        <li>Regular glucose monitoring</li>
+                    </ul>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-icon">⚖️</div>
+                    <h3>BMI & Weight Management</h3>
+                    <p>Obesity (BMI > 30) is a significant risk factor. Learn about:</p>
+                    <ul>
+                        <li>Healthy BMI range (18.5-24.9)</li>
+                        <li>Weight loss strategies</li>
+                        <li>Balanced nutrition plans</li>
+                        <li>Exercise for weight management</li>
+                    </ul>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-icon">🚭</div>
+                    <h3>Smoking Cessation</h3>
+                    <p>Smoking dramatically increases stroke risk. Resources include:</p>
+                    <ul>
+                        <li>Quit smoking programs and support</li>
+                        <li>Nicotine replacement therapies</li>
+                        <li>Benefits of quitting timeline</li>
+                        <li>Secondhand smoke risks</li>
+                    </ul>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-icon">👴</div>
+                    <h3>Age-Related Risk Factors</h3>
+                    <p>Stroke risk increases with age. Important considerations:</p>
+                    <ul>
+                        <li>Age 65+ higher risk category</li>
+                        <li>Regular health screenings for seniors</li>
+                        <li>Medication management</li>
+                        <li>Fall prevention strategies</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="additional-resources">
+                <h2>Additional Resources</h2>
+                <div class="resource-links">
+                    <div class="link-card">
+                        <h4>📋 WHO Stroke Prevention Guidelines</h4>
+                        <p>World Health Organization recommendations for stroke prevention and awareness</p>
+                    </div>
+                    <div class="link-card">
+                        <h4>🔬 Stroke Research & Studies</h4>
+                        <p>Latest research on stroke risk factors, prevention, and treatment</p>
+                    </div>
+                    <div class="link-card">
+                        <h4>🏥 Emergency Stroke Response</h4>
+                        <p>Learn to recognize stroke symptoms (FAST: Face, Arms, Speech, Time)</p>
+                    </div>
+                    <div class="link-card">
+                        <h4>📊 Health Monitoring Tools</h4>
+                        <p>Track your blood pressure, glucose, BMI, and other vital health metrics</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </section>
+
+    <section id="about" class="page fade">
+        <div class="about-container">
+            <div class="about-image-wrapper">
+                <img src="https://imgs.search.brave.com/rpRtJ66uNQ-JTG5H2JRNRAGB5e4wpvjFfAqzFL1wCcM/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly90NC5m/dGNkbi5uZXQvanBn/LzA3LzA3Lzk5LzYx/LzM2MF9GXzcwNzk5/NjE1MV9uRExDb0hq/Y0NuR294OWVpanV1/ZHM4ZmkzY1B6eVZI/cy5qcGc" alt="Brain Stroke" class="about-image">
+            </div>
+            <div class="about-content">
+                <h1 class="title">About This Project</h1>
+                <p class="about-text">
+                    The <strong>Brain Stroke Prediction Using Lifestyle Data</strong> project is an
+                    innovative health-assessment system designed to estimate an individual's
+                    stroke risk based on everyday lifestyle habits. Unlike traditional
+                    medical evaluations that require clinical tests, this system uses
+                    accessible information such as age, physical activity, stress levels,
+                    smoking habits, diet patterns, hypertension, and other personal health
+                    indicators.
+                </p>
+
+                <p class="about-text">
+                    By combining data-driven logic with intelligent prediction techniques,
+                    this project provides an <strong>early-warning tool</strong> that helps users recognize
+                    potential risks before severe symptoms appear. It empowers individuals to
+                    take preventive actions, consult healthcare professionals early, and make
+                    informed lifestyle decisions that support long-term well-being.
+                </p>
+
+                <p class="about-text">
+                    The system also includes a clean dashboard, educational resources, and 
+                    interactive components that make health awareness more accessible. While
+                    it is not intended to replace medical diagnosis, it serves as a powerful
+                    guide for improving personal health awareness and promoting
+                    <strong>stroke-preventive living</strong>.
+                </p>
+            </div>
+        </div>
+
+        <div class="about-logos">
+            <div class="logo-item">
+                <div class="logo-icon">🐍</div>
+                <span>Python</span>
+            </div>
+            <div class="logo-item">
+                <div class="logo-icon">🤖</div>
+                <span>Machine Learning</span>
+            </div>
+            <div class="logo-item">
+                <div class="logo-icon">💻</div>
+                <span>Flask</span>
+            </div>
+            <div class="logo-item">
+                <div class="logo-icon">📊</div>
+                <span>Data Science</span>
+            </div>
+            <div class="logo-item">
+                <div class="logo-icon">❤️</div>
+                <span>Healthcare</span>
+            </div>
+        </div>
+    </section>
+
+<script src="script.js"></script>
+</body>
+</html>

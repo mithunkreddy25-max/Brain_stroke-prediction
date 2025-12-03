@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Brain Stroke Prediction — Lifestyle Data</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script defer src="{{ url_for('static', filename='script.js') }}"></script>
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <div class="hero-left">
+        <h1>Brain Stroke Prediction</h1>
+        <p class="lead">Predict stroke risk using lifestyle & clinical data. Fast — Confidential — Clinically styled UI.</p>
+      </div>
+    </header>
+
+    <form id="predictForm" class="form-card" method="POST" action="/" novalidate>
+      <h2>Enter patient information</h2>
+
+      <div class="grid">
+        <label class="field">
+          <span>Gender</span>
+          <select name="gender" required>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+            <option value="other">Other</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Age (years)</span>
+          <input name="age" type="number" min="0" max="120" step="1" placeholder="e.g., 45" required>
+        </label>
+
+        <label class="field">
+          <span>Hypertension</span>
+          <select name="hypertension" required>
+            <option value="0">No</option>
+            <option value="1">Yes</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Heart disease</span>
+          <select name="heart_disease" required>
+            <option value="0">No</option>
+            <option value="1">Yes</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Ever married</span>
+          <select name="ever_married" required>
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Work type</span>
+          <select name="work_type" required>
+            <option>Government job</option>
+            <option>Private</option>
+            <option>Children</option>
+            <option>Never Worked</option>
+            <option>Self-employed</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Residence type</span>
+          <select name="residence_type" required>
+            <option value="Urban">Urban</option>
+            <option value="Rural">Rural</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Avg glucose level (mg/dL)</span>
+          <input name="avg_glucose_level" type="number" min="40" max="400" step="0.1" placeholder="e.g., 95.5" required>
+        </label>
+
+        <label class="field">
+          <span>BMI</span>
+          <input name="bmi" type="number" min="10" max="80" step="0.1" placeholder="e.g., 26.3" required>
+        </label>
+
+        <label class="field">
+          <span>Smoking status</span>
+          <select name="smoking_status" required>
+            <option value="never smoked">Never smoked</option>
+            <option value="formerly smoked">Formerly smoked</option>
+            <option value="smokes">Smokes</option>
+            <option value="unknown">Unknown</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="actions">
+        <button id="submitBtn" class="btn primary" type="submit">Predict Risk</button>
+        <button id="resetBtn" class="btn ghost" type="reset">Reset</button>
+      </div>
+
+      <p class="disclaimer">
+        <strong>Note:</strong> This tool is designed to help patients understand their possible stroke risk based on lifestyle and health information.
+      </p>
+    </form>
+
+    <footer class="footer">
+      <small>Built with care • Your Project — Brain Stroke Prediction</small>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Prediction Result — Brain Stroke Prediction</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <header class="hero small-hero">
+      <div class="hero-left">
+        <h1>Prediction Result</h1>
+        <p class="lead">Model output for the submitted profile</p>
+      </div>
+      <div class="hero-right"></div>
+    </header>
+
+    <section class="result-card">
+      <h2>Risk Assessment</h2>
+
+      {% if result == "Likely" %}
+        <div class="result-badge high">
+          <h3>Likely</h3>
+          <p>This profile is predicted <strong>likely</strong> to have a stroke. Consider professional medical evaluation.</p>
+        </div>
+      {% else %}
+        <div class="result-badge low">
+          <h3>Not Likely</h3>
+          <p>This profile is predicted <strong>not likely</strong> to have a stroke. Maintain healthy lifestyle and regular checkups.</p>
+        </div>
+      {% endif %}
+
+      <div class="result-actions">
+        <a class="btn primary" href="{{ url_for('index') }}">Predict another</a>
+        <a class="btn ghost" href="/">Back</a>
+      </div>
+
+      <p class="disclaimer small">
+        Reminder: according to stroke prediction consult a healthcare professional.
+      </p>
+    </section>
+
+    <footer class="footer">
+      <small>Model built with lifestyle features • Your Project</small>
+    </footer>
+  </main>
+</body>
+</html>
